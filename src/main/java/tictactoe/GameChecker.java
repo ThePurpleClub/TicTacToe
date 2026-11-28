@@ -18,22 +18,30 @@ public class GameChecker {
         return board.isDiagonal(move) || board.isAntiDiagonal(move);
     }
 
-    public boolean checkWinner() {
+    /**
+     * The win or tie text for the current board, or null while the game is still going.
+     * Mode 2 says "You win!" or "Computer wins!". The other modes name the player.
+     */
+    public String outcomeMessage() {
         if (haveYouWon('X')) {
-            board.printBoard();
-            System.out.println(winMessage('X'));
-            return true;
+            return winMessage('X');
         }
         if (haveYouWon('O')) {
-            board.printBoard();
-            System.out.println(winMessage('O'));
-            return true;
+            return winMessage('O');
         }
         if (!board.isFinished()) {
+            return null;
+        }
+        return "It's a tie.";
+    }
+
+    public boolean checkWinner() {
+        String message = outcomeMessage();
+        if (message == null) {
             return false;
         }
         board.printBoard();
-        System.out.println("It's a tie.");
+        System.out.println(message);
         return true;
     }
 

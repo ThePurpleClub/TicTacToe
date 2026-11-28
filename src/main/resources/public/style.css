@@ -1,0 +1,105 @@
+:root {
+    --ink: #1c1915;
+    --paper: #f3efe4;
+    --line: #24574a;
+    --panel: #fffdf8;
+    --o: #9a3412;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    display: grid;
+    place-items: center;
+}
+
+main {
+    width: min(94vw, 460px);
+    padding: 24px 0 40px;
+}
+
+h1 {
+    margin: 0 0 4px;
+    font-size: 2rem;
+}
+
+.hint {
+    margin: 0 0 16px;
+    color: #5c564c;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: end;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+
+input, select, button {
+    font: inherit;
+}
+
+input, select {
+    padding: 8px 10px;
+    border: 2px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+}
+
+button {
+    padding: 8px 14px;
+    border: 2px solid var(--line);
+    background: var(--line);
+    color: white;
+    cursor: pointer;
+}
+
+#status {
+    min-height: 1.5em;
+    margin: 16px 0 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+#computer-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+#computer-controls[hidden] {
+    display: none;
+}
+
+#board {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    padding: 0;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: clamp(1.5rem, 7vw, 2.4rem);
+    font-weight: 750;
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.o { color: var(--o); }
