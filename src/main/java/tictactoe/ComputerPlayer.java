@@ -10,12 +10,27 @@ public class ComputerPlayer implements Player {
     }
 
     public void playerPlays() {
-        int computerMoveX;
-        int computerMoveY;
-        while (true) {
-            computerMoveX = (int) (Math.random() * board.getBoardSize());
-            computerMoveY = (int) (Math.random() * board.getBoardSize());
-            if (board.isValidMove(computerMoveX, computerMoveY)) {
+        int size = board.getBoardSize();
+        int computerMoveX = -1;
+        int computerMoveY = -1;
+        for (int row = 0; row < size && computerMoveX < 0; row++) {
+            for (int col = 0; col < size; col++) {
+                if (board.isValidMove(row, col)) {
+                    computerMoveX = row;
+                    computerMoveY = col;
+                    break;
+                }
+            }
+        }
+        if (computerMoveX < 0) {
+            return;
+        }
+        for (int attempt = 0; attempt < size * size; attempt++) {
+            int x = (int) (Math.random() * size);
+            int y = (int) (Math.random() * size);
+            if (board.isValidMove(x, y)) {
+                computerMoveX = x;
+                computerMoveY = y;
                 break;
             }
         }

@@ -17,7 +17,7 @@ mvn -q compile
 java -cp target/classes tictactoe.Main
 ```
 
-The game asks for a board size, then a mode:
+The game asks for a board size from 1 to 20, then a mode:
 
 1. Human vs human
 2. Human vs computer (you are X and go first)

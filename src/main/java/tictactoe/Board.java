@@ -1,10 +1,16 @@
 package tictactoe;
 
 public class Board {
+    /** Largest board that still fits comfortably in a console window. */
+    public static final int MAX_SIZE = 20;
+
     private final char[][] board;
     private final int boardSize;
 
     public Board(int boardSize) {
+        if (boardSize < 1 || boardSize > MAX_SIZE) {
+            throw new IllegalArgumentException("Board size must be from 1 to " + MAX_SIZE + ".");
+        }
         this.boardSize = boardSize;
         this.board = new char[boardSize][boardSize];
         for (int i = 0; i < boardSize; i++) {
@@ -33,29 +39,33 @@ public class Board {
     }
 
     public void placeMove(int x, int y, char move) {
+        if (move != 'X' && move != 'O') {
+            throw new IllegalArgumentException("Mark must be X or O.");
+        }
+        if (!isValidMove(x, y)) {
+            throw new IllegalArgumentException("That square is not open.");
+        }
         board[x][y] = move;
     }
 
     public void printBoard() {
-        String displayBoard = "";
+        StringBuilder displayBoard = new StringBuilder();
         for (int i = 0; i < boardSize; i++) {
             for (int j = 0; j < boardSize; j++) {
-                if (j == boardSize - 1) {
-                    displayBoard += board[i][j];
-                } else {
-                    displayBoard += board[i][j] + "|";
+                displayBoard.append(board[i][j]);
+                if (j != boardSize - 1) {
+                    displayBoard.append('|');
                 }
             }
             if (i != boardSize - 1) {
-                displayBoard += "\n";
+                displayBoard.append('\n');
                 for (int j = 0; j < boardSize; j++) {
-                    if (j == boardSize - 1) {
-                        displayBoard += "-";
-                    } else {
-                        displayBoard += "-+";
+                    displayBoard.append('-');
+                    if (j != boardSize - 1) {
+                        displayBoard.append('+');
                     }
                 }
-                displayBoard += "\n";
+                displayBoard.append('\n');
             }
         }
         System.out.println(displayBoard);

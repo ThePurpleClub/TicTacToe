@@ -3,6 +3,7 @@ package tictactoe;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.parallel.ResourceLock;
 
 import java.io.OutputStream;
 import java.io.PrintStream;
@@ -11,6 +12,7 @@ import java.util.Scanner;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+@ResourceLock("tictactoe.console")
 class PlayerTest {
 
     private PrintStream originalOut;
@@ -106,6 +108,16 @@ class PlayerTest {
         new ComputerPlayer(board, 'O').playerPlays();
 
         assertEquals('O', board.getCell(2, 1));
+        assertEquals('X', board.getCell(0, 0));
+    }
+
+    @Test
+    void computerReturnsWhenTheBoardIsFull() {
+        Board board = new Board(1);
+        board.placeMove(0, 0, 'X');
+
+        new ComputerPlayer(board, 'O').playerPlays();
+
         assertEquals('X', board.getCell(0, 0));
     }
 }

@@ -6,7 +6,7 @@ public class Main {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int size = promptForInt(sc, "Enter the size of your board:", 1, Integer.MAX_VALUE);
+        int size = promptForInt(sc, "Enter the size of your board:", 1, Board.MAX_SIZE);
         int choice = promptForInt(
                 sc,
                 "Which way you wanna play, you dig? [1] human & human [2] human & computer [3] computer & computer",

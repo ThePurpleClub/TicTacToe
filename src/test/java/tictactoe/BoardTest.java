@@ -4,9 +4,28 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BoardTest {
+
+    @Test
+    void rejectsASizeOutsideThePlayableRange() {
+        assertThrows(IllegalArgumentException.class, () -> new Board(0));
+        assertThrows(IllegalArgumentException.class, () -> new Board(-1));
+        assertThrows(IllegalArgumentException.class, () -> new Board(Board.MAX_SIZE + 1));
+    }
+
+    @Test
+    void placeMoveRejectsABadMarkOrAClosedSquare() {
+        Board board = new Board(3);
+
+        assertThrows(IllegalArgumentException.class, () -> board.placeMove(0, 0, 'A'));
+        assertThrows(IllegalArgumentException.class, () -> board.placeMove(3, 0, 'X'));
+        board.placeMove(0, 0, 'X');
+        assertThrows(IllegalArgumentException.class, () -> board.placeMove(0, 0, 'O'));
+        assertEquals('X', board.getCell(0, 0));
+    }
 
     @Test
     void emptySquareIsAValidMove() {

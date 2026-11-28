@@ -13,9 +13,6 @@ public class TicTacToeGame {
     }
 
     public TicTacToeGame(int size, int choice, Scanner scanner) {
-        if (size < 1) {
-            throw new IllegalArgumentException("Board size must be at least 1.");
-        }
         this.board = new Board(size);
         this.checker = new GameChecker(board, choice);
         // 1 human vs human, 2 human vs computer, 3 computer vs computer.
