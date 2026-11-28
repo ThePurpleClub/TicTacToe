@@ -1,5 +1,11 @@
 ## Tic Tac Toe Game
 
+### Play online
+
+**[Play online](https://tictactoe-zcdv.onrender.com)**
+
+The free Render instance may take about 30 seconds to wake up on the first visit.
+
 A console tic-tac-toe game on an N by N board. Get your mark in a full row, column, or diagonal.
 
 You need Java 17 or newer and Maven 3.
